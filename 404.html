@@ -1,0 +1,2371 @@
+---
+permalink: /404.html
+---
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[K] پایگاه ابزار — داتبهای</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05070a;--bg2:#0a0e14;--panel:#0d1218;--panel2:#131a22;
+  --border:#1a2430;--border2:#243040;
+  --text:#c9d5e0;--muted:#5a6b7a;
+  --green:#00ff9d;--green2:#00cc7a;--red:#ff3366;--amber:#ffcc00;--cyan:#00d4ff;
+  --mono:'JetBrains Mono','Fira Code',monospace;
+  --sans:'Vazirmatn',sans-serif;
+}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh;
+  background-image:radial-gradient(ellipse at top,#0d1520 0%,#05070a 70%);
+}
+/* decorative layers */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+  background-image:linear-gradient(rgba(0,255,157,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,157,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.bg-scan{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.25;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.15) 1px,transparent 1px,transparent 3px);
+}
+.app{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{
+  background:rgba(5,7,10,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
+}
+.hdr-inner{
+  max-width:1400px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  color:var(--green);text-decoration:none;letter-spacing:2px;
+  display:flex;align-items:center;gap:8px;transition:all .2s;
+}
+.logo:hover{text-shadow:0 0 15px var(--green)}
+.logo-bracket{color:var(--muted)}
+.logo-text{
+  font-family:var(--sans);font-size:12px;font-weight:400;
+  color:var(--muted);letter-spacing:0;margin-right:8px;
+  border-right:1px solid var(--border);padding-right:12px;
+}
+.status-bar{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 2s ease-in-out infinite;
+  box-shadow:0 0 8px var(--green);
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Main */
+main{flex:1;max-width:1400px;margin:0 auto;padding:24px;width:100%}
+
+/* Home */
+.home-head{
+  text-align:center;padding:40px 20px 30px;
+  border-bottom:1px solid var(--border);margin-bottom:32px;
+  position:relative;
+}
+.home-head::before{
+  content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:60%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  box-shadow:0 0 15px var(--green);
+}
+.home-title{
+  font-family:var(--mono);font-size:42px;font-weight:700;
+  color:var(--green);letter-spacing:3px;margin-bottom:8px;
+  text-shadow:0 0 20px rgba(0,255,157,.4);
+}
+.home-title::after{
+  content:'_';color:var(--text);animation:blink 1.2s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.home-sub{
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  letter-spacing:1.5px;
+}
+.home-stats{
+  display:flex;justify-content:center;gap:32px;margin-top:20px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.stat-num{color:var(--cyan);font-weight:700;font-size:14px}
+
+.cat-block{margin-bottom:40px}
+.cat-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  font-family:var(--mono);font-size:12px;letter-spacing:1.5px;
+  color:var(--muted);text-transform:uppercase;
+}
+.cat-head::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+.cat-count{
+  background:var(--panel);border:1px solid var(--border);
+  padding:2px 8px;border-radius:10px;color:var(--green);font-size:10px;
+}
+.tools-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;
+}
+.tool-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:18px;cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;
+  text-decoration:none;color:inherit;display:block;
+}
+.tool-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.tool-card:hover{
+  border-color:var(--green);transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(0,255,157,.15),0 0 0 1px var(--green) inset;
+}
+.tool-card:hover::before{opacity:1}
+.tool-icon{font-size:28px;margin-bottom:10px;display:block}
+.tool-name{
+  font-size:14px;font-weight:600;color:var(--text);
+  margin-bottom:4px;
+}
+.tool-card:hover .tool-name{color:var(--green)}
+.tool-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.tool-arrow{
+  position:absolute;top:16px;left:16px;color:var(--muted);
+  font-family:var(--mono);font-size:14px;transition:all .2s;
+}
+.tool-card:hover .tool-arrow{color:var(--green);transform:translateX(-3px)}
+
+/* Tool page */
+.tool-page{}
+.tool-back{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:6px 12px;border-radius:6px;cursor:pointer;
+  color:var(--muted);font-size:12px;font-family:var(--mono);
+  text-decoration:none;margin-bottom:20px;transition:all .2s;
+}
+.tool-back:hover{color:var(--green);border-color:var(--green)}
+.tool-head{
+  display:flex;align-items:center;gap:16px;margin-bottom:8px;
+  padding-bottom:16px;border-bottom:1px solid var(--border);
+}
+.tool-head-icon{font-size:36px}
+.tool-head-info h1{
+  font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;
+}
+.tool-head-info p{font-size:12px;color:var(--muted)}
+.tool-body{margin-top:24px;max-width:900px}
+
+/* Forms */
+.field{margin-bottom:14px}
+.field label{
+  display:block;font-size:11px;color:var(--muted);
+  margin-bottom:6px;letter-spacing:.5px;
+  font-family:var(--mono);
+}
+input,textarea,select{
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--text);padding:10px 12px;border-radius:6px;
+  font-family:var(--mono);font-size:13px;width:100%;outline:none;
+  transition:border .15s;direction:ltr;text-align:left;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--green);box-shadow:0 0 0 2px rgba(0,255,157,.1);
+}
+textarea{resize:vertical;min-height:100px;line-height:1.5;direction:ltr;text-align:left}
+select{direction:rtl;text-align:right;font-family:var(--sans)}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>.field{flex:1;min-width:150px;margin-bottom:0}
+.row>button{flex:0 0 auto}
+button.act{
+  background:var(--green);color:#001a0f;border:none;
+  padding:10px 20px;border-radius:6px;cursor:pointer;
+  font-family:var(--sans);font-size:13px;font-weight:700;
+  transition:all .15s;
+}
+button.act:hover{filter:brightness(1.1);box-shadow:0 0 15px rgba(0,255,157,.5)}
+button.act:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+button.act.alt{
+  background:var(--panel);color:var(--text);border:1px solid var(--border);
+}
+button.act.alt:hover{border-color:var(--green);color:var(--green);filter:none;box-shadow:none}
+
+/* Result boxes */
+.result{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;padding:16px;margin-top:14px;
+  font-family:var(--mono);font-size:12px;
+  white-space:pre-wrap;word-break:break-word;
+  max-height:600px;overflow-y:auto;line-height:1.7;
+}
+.result.ok{border-color:var(--green);box-shadow:0 0 0 1px rgba(0,255,157,.15) inset}
+.result.err{border-color:var(--red);color:var(--red)}
+.result.warn{border-color:var(--amber)}
+.result.plain{
+  white-space:normal;font-family:var(--sans);
+  font-size:13px;max-height:none;line-height:1.8;
+}
+
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-family:var(--mono);font-size:12px}
+.kv .k{color:var(--muted);text-align:right}
+.kv .v{color:var(--text);word-break:break-all;direction:ltr;text-align:left}
+
+.pill{
+  display:inline-block;padding:2px 8px;border-radius:10px;
+  font-size:10px;font-family:var(--mono);
+  background:var(--panel2);border:1px solid var(--border);
+  color:var(--muted);margin:0 3px;
+}
+.pill.ok{color:var(--green);border-color:var(--green);background:rgba(0,255,157,.1)}
+.pill.bad{color:var(--red);border-color:var(--red);background:rgba(255,51,102,.1)}
+.pill.warn{color:var(--amber);border-color:var(--amber);background:rgba(255,204,0,.1)}
+
+.loader{
+  display:inline-block;width:14px;height:14px;
+  border:2px solid var(--border);border-top-color:var(--green);
+  border-radius:50%;animation:spin .7s linear infinite;
+  vertical-align:middle;margin-left:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Avatar cards for username search */
+.avatar-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;margin-top:14px;
+}
+.avatar-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:14px;text-align:center;
+  transition:all .2s;position:relative;
+}
+.avatar-card.found{
+  border-color:var(--green);
+  box-shadow:0 0 12px rgba(0,255,157,.15);
+}
+.avatar-card.notfound{opacity:.4}
+.avatar-card:hover{transform:translateY(-2px)}
+.avatar-img{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--bg2);border:2px solid var(--border);
+  object-fit:cover;margin:0 auto 10px;display:block;
+}
+.avatar-card.found .avatar-img{
+  border-color:var(--green);box-shadow:0 0 15px rgba(0,255,157,.3);
+}
+.avatar-service{font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)}
+.avatar-user{font-size:12px;color:var(--text);font-family:var(--mono);margin-bottom:6px}
+.avatar-link{font-size:11px;color:var(--cyan);text-decoration:none}
+.avatar-link:hover{color:var(--green)}
+
+/* Drop zone */
+.drop{
+  border:2px dashed var(--border);border-radius:8px;
+  padding:36px 20px;text-align:center;cursor:pointer;
+  color:var(--muted);font-size:13px;transition:all .15s;
+}
+.drop:hover,.drop.drag{
+  border-color:var(--green);color:var(--green);
+  background:rgba(0,255,157,.03);
+}
+
+/* Tabs */
+.tab-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{
+  padding:6px 14px;background:var(--panel);
+  border:1px solid var(--border);border-radius:4px;
+  cursor:pointer;font-size:12px;font-family:var(--mono);
+  color:var(--muted);transition:all .15s;
+}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--green);color:#001a0f;border-color:var(--green);font-weight:700}
+
+/* Diff */
+.diff-add{background:rgba(0,255,157,.12);color:#7fffbe;display:block;padding:0 4px}
+.diff-del{background:rgba(255,51,102,.12);color:#ff7a9c;display:block;padding:0 4px}
+.diff-eq{color:var(--muted);display:block;padding:0 4px}
+
+/* Cheat sheets */
+.cheat-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;
+}
+.cheat-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:6px;padding:12px;
+}
+.cheat-card h3{
+  font-size:12px;color:var(--green);font-family:var(--mono);
+  margin-bottom:8px;
+}
+.cheat-card code{
+  font-family:var(--mono);font-size:11px;color:var(--text);
+  display:block;padding:3px 0;
+}
+
+/* Strength bar */
+.strength-bar{
+  height:6px;background:var(--panel2);border-radius:3px;
+  margin-top:8px;overflow:hidden;
+}
+.strength-fill{height:100%;transition:all .2s;width:0}
+
+/* Info box */
+.infobox{
+  background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.3);
+  border-radius:6px;padding:12px 14px;margin-top:14px;
+  font-size:12px;color:var(--text);line-height:1.7;
+}
+.infobox.warn{
+  background:rgba(255,204,0,.05);border-color:rgba(255,204,0,.3);
+}
+.infobox .lbl{
+  color:var(--cyan);font-family:var(--mono);font-size:11px;
+  font-weight:700;display:block;margin-bottom:6px;
+}
+.infobox.warn .lbl{color:var(--amber)}
+
+/* Support footer */
+.ftr{
+  margin-top:60px;border-top:1px solid var(--border);
+  background:rgba(5,7,10,.9);padding:30px 24px;text-align:center;
+}
+.ftr-title{
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;
+  color:var(--muted);margin-bottom:16px;text-transform:uppercase;
+}
+.ftr-author{
+  font-size:15px;font-weight:700;color:var(--green);
+  margin-bottom:4px;text-shadow:0 0 12px rgba(0,255,157,.4);
+}
+.ftr-role{font-size:11px;color:var(--muted);margin-bottom:20px}
+.ftr-links{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  max-width:800px;margin:0 auto;
+}
+.ftr-link{
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:8px 14px;border-radius:6px;
+  text-decoration:none;color:var(--text);font-size:12px;
+  transition:all .2s;font-family:var(--mono);cursor:pointer;
+}
+.ftr-link:hover{border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(0,255,157,.15)}
+.ftr-link-icon{
+  font-size:14px;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg2);border-radius:4px;
+}
+.ftr-link-name{color:var(--muted);font-family:var(--sans);font-size:11px}
+.ftr-link-id{color:var(--cyan);font-size:12px}
+.ftr-link:hover .ftr-link-id{color:var(--green)}
+.ftr-copy{
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:12px;padding:0 4px;
+}
+.ftr-copy:hover{color:var(--green)}
+
+.small{font-size:11px;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.mb{margin-bottom:10px}
+.mt{margin-top:10px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--green)}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--green)}
+
+@media (max-width:600px){
+  .home-title{font-size:28px}
+  .hdr-inner{padding:12px 16px}
+  main{padding:16px}
+  .logo-text{display:none}
+  .kv{grid-template-columns:90px 1fr;gap:6px 10px}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
+
+<div class="app">
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a href="#/" class="logo">
+        <span class="logo-bracket">[</span>K<span class="logo-bracket">]</span>
+        <span class="logo-text">پایگاه ابزار</span>
+      </a>
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>آنلاین</span>
+        <span style="color:var(--border)">|</span>
+        <span id="stat-tools">0</span>
+        <span>ابزار</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="ftr">
+    <div class="ftr-title">// پشتیبانی //</div>
+    <div class="ftr-author">❄️امیر حدادی</div>
+    <div class="ftr-role">سازنده و پشتیبان</div>
+    <div class="ftr-links">
+      <a class="ftr-link" href="https://t.me/User_Hadadi" target="_blank" rel="noopener">
+        <span class="ftr-link-icon">✈</span>
+        <span><span class="ftr-link-name">تلگرام</span> <span class="ftr-link-id">User_Hadadi</span></span>
+      </a>
+      <div class="ftr-link" onclick="navigator.clipboard.writeText('My_aMo_aMir')">
+        <span class="ftr-link-icon">☰</span>
+        <span><span class="ftr-link-name">سروش</span> <span class="ftr-link-id">My_aMo_aMir</span></span>
+        <button class="ftr-copy" onclick="event.stopPropagation();navigator.clipboard.writeText('My_aMo_aMir')">📋</button>
+      </div>
+      <div class="ftr-link" onclick="navigator.clipboard.writeText('User_Hadadi')">
+        <span class="ftr-link-icon">◈</span>
+        <span><span class="ftr-link-name">شاد</span> <span class="ftr-link-id">User_Hadadi</span></span>
+        <button class="ftr-copy" onclick="event.stopPropagation();navigator.clipboard.writeText('User_Hadadi')">📋</button>
+      </div>
+      <div class="ftr-link" onclick="navigator.clipboard.writeText('User_Hadadi')">
+        <span class="ftr-link-icon">▣</span>
+        <span><span class="ftr-link-name">روبیکا</span> <span class="ftr-link-id">User_Hadadi</span></span>
+        <button class="ftr-copy" onclick="event.stopPropagation();navigator.clipboard.writeText('User_Hadadi')">📋</button>
+      </div>
+    </div>
+    <div class="small" style="margin-top:20px;font-family:var(--mono);color:var(--border)">
+      [K] · dotbhai · built with void
+    </div>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// HELPERS
+// ============================================================
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function jget(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (document.querySelector(`script[src="${src}"]`)) return res();
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+function copyText(text) {
+  navigator.clipboard?.writeText(text).then(() => toast('کپی شد ✓'));
+}
+function toast(msg, color='var(--green)') {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--panel);color:${color};border:1px solid ${color};
+    padding:10px 20px;border-radius:8px;font-family:var(--mono);font-size:12px;
+    z-index:9999;box-shadow:0 0 20px ${color}40;transition:all .3s`;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(10px)'; }, 1800);
+  setTimeout(() => t.remove(), 2200);
+}
+
+// ============================================================
+// TOOL REGISTRY
+// ============================================================
+const TOOLS = {};
+const CATS = {
+  osint:   { name: 'اطلاعات و ریکان', icon: '◉' },
+  network: { name: 'شبکه و وب',        icon: '⬢' },
+  util:    { name: 'ابزارهای عمومی',   icon: '⚙' },
+  privacy: { name: 'حریم خصوصی',      icon: '🔒' },
+};
+
+function tool(cfg) { TOOLS[cfg.id] = cfg; }
+
+// ============================================================
+// TOOL 1: جستجوی یوزرنیم (با عکس پروفایل)
+// ============================================================
+tool({
+  id: 'username-search',
+  cat: 'osint',
+  name: 'جستجوی یوزرنیم',
+  desc: 'جستجوی یک یوزرنیم در ۲۰+ پلتفرم با نمایش عکس پروفایل واقعی',
+  icon: '🔍',
+  render(root) {
+    root.innerHTML = `
+      <div class="field">
+        <label>نام کاربری (بدون @)</label>
+        <input id="u" placeholder="amo_amir_111" value="">
+      </div>
+      <button class="act" id="go">شکار →</button>
+      <div class="infobox">
+        <span class="lbl">چطور کار می‌کند</span>
+        از سرویس unavatar.io برای دریافت عکس پروفایل واقعی استفاده می‌شود.
+        اگر یوزرنیم روی پلتفرمی وجود داشته باشد و عکس پروفایل داشته باشد،
+        تصویر واقعی نمایش داده می‌شود. کلیک کنید تا پروفایل باز شود.
+      </div>
+      <div id="results"></div>
+    `;
+    const go = $('#go', root);
+    const res = $('#results', root);
+    go.onclick = () => run($('#u', root).value.trim());
+    $('#u', root).onkeydown = e => e.key === 'Enter' && run($('#u', root).value.trim());
+
+    async function run(username) {
+      if (!username) return;
+      const uname = username.replace(/^@/, '').trim();
+      res.innerHTML = `<div class="result"><span class="loader"></span> در حال بررسی ${uname} روی ۲۰ پلتفرم...</div>`;
+
+      const services = [
+        { id: 'instagram',   name: 'اینستاگرام',  url: u => `https://instagram.com/${u}`,  icon: '📷' },
+        { id: 'twitter',     name: 'توییتر / X',  url: u => `https://twitter.com/${u}`,    icon: '🐦' },
+        { id: 'github',      name: 'گیت‌هاب',     url: u => `https://github.com/${u}`,     icon: '💻' },
+        { id: 'youtube',     name: 'یوتیوب',      url: u => `https://youtube.com/@${u}`,   icon: '▶' },
+        { id: 'twitch',      name: 'توییچ',       url: u => `https://twitch.tv/${u}`,      icon: '🎮' },
+        { id: 'reddit',      name: 'ردیت',        url: u => `https://reddit.com/u/${u}`,   icon: '👽' },
+        { id: 'tiktok',      name: 'تیک‌تاک',     url: u => `https://tiktok.com/@${u}`,    icon: '♪' },
+        { id: 'spotify',     name: 'اسپاتیفای',   url: u => `https://open.spotify.com/user/${u}`, icon: '♫' },
+        { id: 'soundcloud',  name: 'ساندکلاد',    url: u => `https://soundcloud.com/${u}`, icon: '☁' },
+        { id: 'behance',     name: 'بیهنس',       url: u => `https://behance.net/${u}`,    icon: '◨' },
+        { id: 'dribbble',    name: 'دریبل',       url: u => `https://dribbble.com/${u}`,   icon: '○' },
+        { id: 'medium',      name: 'مدیوم',       url: u => `https://medium.com/@${u}`,    icon: 'M' },
+        { id: 'patreon',     name: 'پاتریون',     url: u => `https://patreon.com/${u}`,    icon: '♥' },
+        { id: 'vimeo',       name: 'ویمیو',       url: u => `https://vimeo.com/${u}`,      icon: 'V' },
+        { id: 'telegram',    name: 'تلگرام',      url: u => `https://t.me/${u}`,           icon: '✈' },
+        { id: 'linkedin',    name: 'لینکدین',     url: u => `https://linkedin.com/in/${u}`,icon: 'in' },
+        { id: 'facebook',    name: 'فیسبوک',      url: u => `https://facebook.com/${u}`,   icon: 'f' },
+        { id: 'vk',          name: 'VK',          url: u => `https://vk.com/${u}`,         icon: 'VK' },
+        { id: 'mastodon',    name: 'ماستودون',    url: u => `https://mastodon.social/@${u}`, icon: '🐘' },
+        { id: 'stackoverflow',name:'استک‌اورفلو', url: u => `https://stackoverflow.com/users/${u}`, icon: '⇧' },
+      ];
+
+      // Parallel checks via unavatar
+      const checks = services.map(svc => checkAvatar(svc.id, uname).then(r => ({svc, ...r})));
+
+      // Progressive: show results as they come
+      const container = document.createElement('div');
+      res.innerHTML = '';
+      res.appendChild(container);
+
+      const all = await Promise.all(checks);
+      const found = all.filter(r => r.exists);
+      const notfound = all.filter(r => !r.exists);
+
+      let html = `<div class="result ok plain">
+        <div class="mb" style="font-size:13px">
+          <b style="color:var(--green)">${found.length}</b> از ${services.length} پلتفرم یافت شد
+          <span class="pill ok">یافت شده: ${found.length}</span>
+          <span class="pill">یافت نشد: ${notfound.length}</span>
+        </div>
+      </div>`;
+
+      if (found.length > 0) {
+        html += `<div class="cat-head" style="margin-top:20px">یافت شده</div>`;
+        html += `<div class="avatar-grid">`;
+        for (const r of found) {
+          const url = r.svc.url(uname);
+          html += `<div class="avatar-card found">
+            <img class="avatar-img" src="${esc(r.url)}" alt="" onerror="this.style.opacity=0.2">
+            <div class="avatar-service">${esc(r.svc.icon)} ${esc(r.svc.name)}</div>
+            <div class="avatar-user">@${esc(uname)}</div>
+            <a class="avatar-link" href="${esc(url)}" target="_blank" rel="noopener">مشاهده پروفایل →</a>
+          </div>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<div class="infobox warn" style="margin-top:14px">
+          <span class="lbl">یافت نشد</span>
+          این یوزرنیم روی هیچ پلتفرم پشتیبانی‌شده‌ای پیدا نشد.
+          ممکن است اصلاً وجود نداشته باشد یا عکس پروفایل نداشته باشد.
+        </div>`;
+      }
+
+      if (notfound.length > 0) {
+        html += `<div class="cat-head" style="margin-top:20px">یافت نشد (${notfound.length})</div>`;
+        html += `<div class="avatar-grid">`;
+        for (const r of notfound) {
+          html += `<div class="avatar-card notfound">
+            <div class="avatar-img" style="display:flex;align-items:center;justify-content:center;font-size:24px">✕</div>
+            <div class="avatar-service">${esc(r.svc.icon)} ${esc(r.svc.name)}</div>
+            <div class="avatar-user">@${esc(uname)}</div>
+            <a class="avatar-link" href="${esc(r.svc.url(uname))}" target="_blank" rel="noopener" style="color:var(--muted)">بررسی دستی →</a>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function checkAvatar(service, username) {
+      return new Promise(resolve => {
+        const img = new Image();
+        const url = `https://unavatar.io/${service}/${encodeURIComponent(username)}?fallback=false`;
+        img.onload = () => resolve({ exists: true, url });
+        img.onerror = () => resolve({ exists: false, url: null });
+        img.src = url;
+        setTimeout(() => resolve({ exists: false, url: null }), 8000);
+      });
+    }
+  }
+});
+
+// ============================================================
+// TOOL 2: بررسی اینستاگرام
+// ============================================================
+tool({
+  id: 'instagram-lookup',
+  cat: 'osint',
+  name: 'بررسی اینستاگرام',
+  desc: 'نمایش عکس پروفایل واقعی اینستاگرام از روی یوزرنیم',
+  icon: '📷',
+  render(root) {
+    root.innerHTML = `
+      <div class="field">
+        <label>یوزرنیم اینستاگرام (بدون @)</label>
+        <input id="u" placeholder="amo_amir_111">
+      </div>
+      <button class="act" id="go">بررسی →</button>
+      <div class="infobox">
+        <span class="lbl">درباره</span>
+        با استفاده از unavatar.io عکس پروفایل واقعی اینستاگرام بارگذاری می‌شود.
+        برای اطلاعات بیشتر مثل تعداد فالوور یا بیو، به پروفایل اصلی مراجعه کنید.
+      </div>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = run;
+    $('#u', root).onkeydown = e => e.key === 'Enter' && run();
+    function run() {
+      const u = $('#u', root).value.trim().replace(/^@/, '');
+      if (!u) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> در حال بررسی...</div>`;
+      const url = `https://unavatar.io/instagram/${encodeURIComponent(u)}?fallback=false`;
+      const img = new Image();
+      img.onload = () => {
+        out.innerHTML = `<div class="result ok plain">
+          <div style="text-align:center;padding:20px">
+            <img src="${esc(url)}" style="width:140px;height:140px;border-radius:50%;border:3px solid var(--green);box-shadow:0 0 30px rgba(0,255,157,.4);margin-bottom:16px" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><rect fill=%22%23131a22%22 width=%22140%22 height=%22140%22/><text x=%2270%22 y=%2280%22 text-anchor=%22middle%22 fill=%22%235a6b7a%22 font-size=%2214%22>?</text></svg>'">
+            <div style="font-size:18px;font-weight:700;color:var(--green);font-family:var(--mono)">@${esc(u)}</div>
+            <div class="small mt">حساب اینستاگرام یافت شد</div>
+            <div class="mt">
+              <a href="https://instagram.com/${esc(u)}" target="_blank" rel="noopener"
+                 style="display:inline-block;background:var(--green);color:#001a0f;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px">
+                مشاهده پروفایل در اینستاگرام →
+              </a>
+            </div>
+          </div>
+        </div>`;
+      };
+      img.onerror = () => {
+        out.innerHTML = `<div class="result warn plain">
+          <div style="text-align:center;padding:20px">
+            <div style="font-size:48px;margin-bottom:12px">❌</div>
+            <div style="font-size:14px">حساب <b style="font-family:var(--mono);color:var(--cyan)">@${esc(u)}</b> یافت نشد یا عکس پروفایل ندارد</div>
+            <div class="small mt">این ممکن است به این معنا باشد که یوزرنیم وجود ندارد، یا حساب خصوصی است و عکس قابل دسترسی نیست.</div>
+          </div>
+        </div>`;
+      };
+      img.src = url;
+    }
+  }
+});
+
+// ============================================================
+// TOOL 3: اطلاعات شماره تلفن
+// ============================================================
+tool({
+  id: 'phone-info',
+  cat: 'osint',
+  name: 'اطلاعات شماره تلفن',
+  desc: 'تشخیص اپراتور، کشور، منطقه زمانی و اطلاعات قابل استعلام',
+  icon: '📱',
+  render(root) {
+    root.innerHTML = `
+      <div class="field">
+        <label>شماره تلفن (با کد کشور، مثال: +989121234567)</label>
+        <input id="p" placeholder="+989121234567">
+      </div>
+      <button class="act" id="go">استعلام →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = run;
+    $('#p', root).onkeydown = e => e.key === 'Enter' && run();
+
+    const iranPrefix = {
+      '0910':'همراه اول (MCI)','0911':'همراه اول (MCI)','0912':'همراه اول (MCI)',
+      '0913':'همراه اول (MCI)','0914':'همراه اول (MCI)','0915':'همراه اول (MCI)',
+      '0916':'همراه اول (MCI)','0917':'همراه اول (MCI)','0918':'همراه اول (MCI)',
+      '0919':'همراه اول (MCI)',
+      '0901':'ایرانسل','0902':'ایرانسل','0903':'ایرانسل','0904':'ایرانسل','0905':'ایرانسل',
+      '0930':'ایرانسل','0933':'ایرانسل','0935':'ایرانسل','0936':'ایرانسل',
+      '0937':'ایرانسل','0938':'ایرانسل','0939':'ایرانسل','0941':'ایرانسل',
+      '0920':'رایتل','0921':'رایتل','0922':'رایتل',
+      '0990':'شاتل','0991':'شاتل','0992':'شاتل','0993':'شاتل','0994':'شاتل',
+      '0900':'آپتل','0906':'آپتل',
+    };
+    const countryCodes = {
+      '98':'ایران','1':'آمریکا/کانادا','44':'انگلیس','49':'آلمان','33':'فرانسه',
+      '7':'روسیه','90':'ترکیه','971':'امارات','966':'عربستان','964':'عراق',
+      '92':'پاکستان','93':'افغانستان','994':'آذربایجان','995':'گرجستان',
+      '20':'مصر','62':'اندونزی','60':'مالزی','65':'سنگاپور','86':'چین',
+      '81':'ژاپن','82':'کره جنوبی','91':'هند','39':'ایتالیا','34':'اسپانیا',
+      '31':'هلند','46':'سوئد','47':'نروژ','45':'دانمارک','61':'استرالیا',
+    };
+
+    function run() {
+      const raw = $('#p', root).value.replace(/[\s\-()]/g, '');
+      if (!raw) return;
+      const out = $('#out', root);
+
+      let normalized = raw;
+      if (normalized.startsWith('00')) normalized = '+' + normalized.slice(2);
+      else if (normalized.startsWith('0') && !normalized.startsWith('00')) normalized = '+98' + normalized.slice(1);
+      else if (!normalized.startsWith('+')) normalized = '+' + normalized;
+
+      // Detect country
+      let country = 'نامشخص', operator = '', timezone = '', localFormat = '';
+      let countryCode = '';
+      // Try longest prefixes first
+      const ccList = Object.keys(countryCodes).sort((a,b) => b.length - a.length);
+      for (const cc of ccList) {
+        if (normalized.startsWith('+' + cc)) {
+          countryCode = cc;
+          country = countryCodes[cc];
+          break;
+        }
+      }
+
+      if (countryCode === '98') {
+        // Iran
+        const local = '0' + normalized.slice(3);
+        const prefix = local.slice(0, 4);
+        operator = iranPrefix[prefix] || 'نامشخص';
+        timezone = 'Asia/Tehran (UTC+3:30)';
+        localFormat = local;
+      } else if (countryCode === '1') {
+        timezone = 'America/New_York (UTC-5)';
+      } else if (countryCode === '44') {
+        timezone = 'Europe/London (UTC+0)';
+      } else if (countryCode === '49') {
+        timezone = 'Europe/Berlin (UTC+1)';
+      } else if (countryCode === '90') {
+        timezone = 'Europe/Istanbul (UTC+3)';
+      }
+
+      // Guess platforms
+      const platformsByCountry = {
+        'ایران': ['تلگرام', 'واتساپ', 'اینستاگرام', 'ایتا', 'روبیکا', 'سروش پلاس', 'شاد', 'آپارات'],
+        'آمریکا/کانادا': ['WhatsApp', 'iMessage', 'SMS', 'Telegram', 'Signal'],
+        'انگلیس': ['WhatsApp', 'iMessage', 'Telegram'],
+        'ترکیه': ['WhatsApp', 'Telegram', 'Instagram'],
+      };
+      const platforms = platformsByCountry[country] || ['WhatsApp', 'Telegram'];
+
+      let html = `<div class="result ok plain">
+        <div class="kv">
+          <div class="k">شماره ورودی</div><div class="v">${esc(raw)}</div>
+          <div class="k">فرمت استاندارد</div><div class="v">${esc(normalized)}</div>
+          ${localFormat ? `<div class="k">فرمت محلی</div><div class="v">${esc(localFormat)}</div>` : ''}
+          <div class="k">کد کشور</div><div class="v">+${esc(countryCode)}</div>
+          <div class="k">کشور</div><div class="v">${esc(country)}</div>
+          ${operator ? `<div class="k">اپراتور</div><div class="v" style="color:var(--green)">${esc(operator)}</div>` : ''}
+          ${timezone ? `<div class="k">منطقه زمانی</div><div class="v">${esc(timezone)}</div>` : ''}
+        </div>
+      </div>`;
+
+      html += `<div class="cat-head" style="margin-top:20px">اطلاعاتی که قابل استعلام عمومی است</div>
+      <div class="result ok plain">
+        <div class="kv">
+          <div class="k">نوع خط</div><div class="v">موبایل / تلفن ثابت</div>
+          <div class="k">کشور</div><div class="v">${esc(country)}</div>
+          ${operator ? `<div class="k">اپراتور</div><div class="v">${esc(operator)}</div>` : ''}
+          ${timezone ? `<div class="k">منطقه زمانی</div><div class="v">${esc(timezone)}</div>` : ''}
+        </div>
+      </div>`;
+
+      html += `<div class="cat-head" style="margin-top:20px">اپلیکیشن‌های محتمل (بر اساس کشور)</div>
+      <div class="result plain">
+        ${platforms.map(p => `<span class="pill ok" style="font-size:11px">${esc(p)}</span>`).join(' ')}
+        <div class="small mt">این یک حدس بر اساس کشور است، نه واقعیت تاییدشده.</div>
+      </div>`;
+
+      html += `<div class="infobox warn">
+        <span class="lbl">⚠ اطلاعات غیرقابل استعلام</span>
+        <div style="line-height:2">
+          <b>نام و نام خانوادگی مالک:</b> به صورت عمومی منتشر نمی‌شود و از API‌های عمومی قابل دریافت نیست. این اطلاعات فقط در سامانه‌های اپراتور و نهادهای قضایی موجود است.<br>
+          <b>اپلیکیشن‌های متصل به این شماره:</b> هر پلتفرم این اطلاعات را محرمانه نگه می‌دارد و از بیرون قابل استعلام نیست.<br>
+          <b>آدرس و موقعیت مکانی:</b> غیرقابل استعلام عمومی.<br>
+          <b>سابقه تماس یا پیام:</b> غیرقابل استعلام عمومی.
+        </div>
+        <div class="small mt">این محدودیت‌ها به دلیل حریم خصوصی و قوانین حفاظت داده است، نه محدودیت این ابزار.</div>
+      </div>`;
+
+      out.innerHTML = html;
+    }
+  }
+});
+
+// ============================================================
+// TOOL 4: متادیتای عکس (EXIF)
+// ============================================================
+tool({
+  id: 'exif-viewer',
+  cat: 'osint',
+  name: 'متادیتای عکس (EXIF)',
+  desc: 'نمایش GPS، دوربین، تاریخ و همه متادیتای یک عکس',
+  icon: '🖼',
+  render(root) {
+    root.innerHTML = `
+      <div class="drop" id="drop">عکس را اینجا رها کنید یا کلیک کنید</div>
+      <input type="file" id="file" accept="image/*" style="display:none">
+      <div id="out"></div>
+    `;
+    const drop = $('#drop', root), file = $('#file', root), out = $('#out', root);
+    drop.onclick = () => file.click();
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('drag'); };
+    drop.ondragleave = () => drop.classList.remove('drag');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); };
+    file.onchange = () => file.files[0] && handle(file.files[0]);
+
+    async function handle(f) {
+      out.innerHTML = `<div class="result"><span class="loader"></span> خواندن متادیتا...</div>`;
+      await loadScript('https://cdn.jsdelivr.net/npm/exif-js@2.3.0/exif.js');
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const exif = EXIF.readFromBinaryFile(e.target.result);
+          if (!exif || Object.keys(exif).length === 0) {
+            out.innerHTML = `<div class="result warn plain">این عکس متادیتا ندارد — ممکن است پاک شده باشد یا JPEG نباشد.</div>`;
+            return;
+          }
+          let html = `<div class="result ok plain"><div class="kv">`;
+          for (const [k, v] of Object.entries(exif)) {
+            if (k.startsWith('MakerNote')) continue;
+            if (typeof v === 'string' && v.length > 300) continue;
+            html += `<div class="k">${esc(k)}</div><div class="v">${esc(String(v))}</div>`;
+          }
+          html += `</div></div>`;
+          if (exif.GPSLatitude && exif.GPSLongitude) {
+            const lat = exif.GPSLatitude[0] + exif.GPSLatitude[1]/60 + exif.GPSLatitude[2]/3600;
+            const lon = exif.GPSLongitude[0] + exif.GPSLongitude[1]/60 + exif.GPSLongitude[2]/3600;
+            const sLat = exif.GPSLatitudeRef === 'S' ? -lat : lat;
+            const sLon = exif.GPSLongitudeRef === 'W' ? -lon : lon;
+            html += `<div class="infobox">
+              <span class="lbl">📍 موقعیت مکانی</span>
+              <div class="mono" style="direction:ltr;text-align:left">${sLat.toFixed(6)}, ${sLon.toFixed(6)}</div>
+              <div class="mt"><a href="https://www.google.com/maps?q=${sLat},${sLon}" target="_blank" rel="noopener">باز کردن در نقشه گوگل →</a></div>
+            </div>`;
+          }
+          out.innerHTML = html;
+        } catch (err) {
+          out.innerHTML = `<div class="result err">خطا: ${esc(err.message)}</div>`;
+        }
+      };
+      reader.readAsArrayBuffer(f);
+    }
+  }
+});
+
+// ============================================================
+// TOOL 5: جستجوی معکوس عکس
+// ============================================================
+tool({
+  id: 'reverse-image',
+  cat: 'osint',
+  name: 'جستجوی معکوس عکس',
+  desc: 'ارسال عکس به ۵ موتور جستجوی معکوس',
+  icon: '🔄',
+  render(root) {
+    root.innerHTML = `
+      <div class="drop" id="drop">عکس را رها کنید</div>
+      <input type="file" id="file" accept="image/*" style="display:none">
+      <div class="field mt">
+        <label>یا آدرس URL عکس را وارد کنید</label>
+        <input id="url" placeholder="https://...">
+      </div>
+      <div id="out"></div>
+    `;
+    const drop = $('#drop', root), file = $('#file', root), out = $('#out', root);
+    drop.onclick = () => file.click();
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('drag'); };
+    drop.ondragleave = () => drop.classList.remove('drag');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) show(URL.createObjectURL(e.dataTransfer.files[0])); };
+    file.onchange = () => file.files[0] && show(URL.createObjectURL(file.files[0]));
+    $('#url', root).oninput = e => { if (e.target.value.length > 10) show(e.target.value); };
+
+    function show(url) {
+      if (!url) return;
+      const engines = [
+        ['Google Lens', `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(url)}`],
+        ['Yandex', `https://yandex.com/images/search?rpt=imageview&url=${encodeURIComponent(url)}`],
+        ['TinEye', `https://tineye.com/search?url=${encodeURIComponent(url)}`],
+        ['Bing Visual', `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodeURIComponent(url)}`],
+        ['SauceNAO', `https://saucenao.com/search.php?url=${encodeURIComponent(url)}`],
+      ];
+      out.innerHTML = `<div class="result ok plain">
+        <div class="small mb">روی هر موتور کلیک کنید تا در تب جدید باز شود:</div>
+        ${engines.map(([n,u]) => `<div class="mb"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} →</a></div>`).join('')}
+      </div>`;
+    }
+  }
+});
+
+// ============================================================
+// TOOL 6: ریکان دامنه
+// ============================================================
+tool({
+  id: 'domain-recon',
+  cat: 'osint',
+  name: 'ریکان دامنه',
+  desc: 'رکوردهای DNS، NS، MX، TXT و اطلاعات دامنه',
+  icon: '🌐',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>دامنه</label><input id="d" placeholder="example.com"></div>
+      <button class="act" id="go">ریکان →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = run;
+    $('#d', root).onkeydown = e => e.key === 'Enter' && run();
+    async function run() {
+      const d = $('#d', root).value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!d) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> ریکان ${esc(d)}...</div>`;
+      const types = ['A', 'AAAA', 'MX', 'NS', 'TXT', 'CNAME', 'SOA'];
+      const records = {};
+      for (const t of types) {
+        try {
+          const r = await jget(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`);
+          records[t] = (r.Answer || []).map(a => a.data).slice(0, 8);
+        } catch { records[t] = ['(خطا)']; }
+      }
+      let html = `<div class="result ok plain"><div class="kv">
+        <div class="k">دامنه</div><div class="v">${esc(d)}</div>
+      </div></div>`;
+      for (const [t, vals] of Object.entries(records)) {
+        html += `<div class="mt">
+          <div class="small" style="color:var(--green);font-family:var(--mono);margin-bottom:4px">${t}</div>
+          ${vals.length === 0 ? '<div class="mono small" style="color:var(--muted)">(خالی)</div>' :
+            `<div class="mono small" style="direction:ltr;text-align:left">${vals.map(esc).join('<br>')}</div>`}
+        </div>`;
+      }
+      html += `<div class="infobox mt">
+        <span class="lbl">لینک‌های بیشتر</span>
+        <a href="https://whois.domaintools.com/${esc(d)}" target="_blank">WHOIS</a> ·
+        <a href="https://crt.sh/?q=${esc(d)}" target="_blank">crt.sh (زیردامنه‌ها)</a> ·
+        <a href="https://web.archive.org/web/*/${esc(d)}" target="_blank">Wayback Machine</a>
+      </div>`;
+      out.innerHTML = html;
+    }
+  }
+});
+
+// ============================================================
+// TOOL 7: پیداکننده شبکه‌های اجتماعی
+// ============================================================
+tool({
+  id: 'social-finder',
+  cat: 'osint',
+  name: 'پیداکننده شبکه‌های اجتماعی',
+  desc: 'جستجو با نام و شهر در ۱۵ پلتفرم',
+  icon: '👥',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>نام</label><input id="n" placeholder="Amir"></div>
+        <div class="field"><label>شهر (اختیاری)</label><input id="c" placeholder="Tehran"></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">جستجو →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = () => {
+      const n = $('#n', root).value.trim();
+      const c = $('#c', root).value.trim();
+      if (!n) return;
+      const q = encodeURIComponent(n + (c ? ' ' + c : ''));
+      const links = [
+        ['گوگل', `https://www.google.com/search?q=${q}`],
+        ['بینگ', `https://www.bing.com/search?q=${q}`],
+        ['داک‌داک‌گو', `https://duckduckgo.com/?q=${q}`],
+        ['فیسبوک', `https://www.facebook.com/search/people/?q=${q}`],
+        ['اینستاگرام', `https://www.instagram.com/explore/search/keyword/?q=${q}`],
+        ['توییتر / X', `https://twitter.com/search?q=${q}&f=user`],
+        ['لینکدین', `https://www.linkedin.com/search/results/all/?keywords=${q}`],
+        ['تیک‌تاک', `https://www.tiktok.com/search/user?q=${q}`],
+        ['یوتیوب', `https://www.youtube.com/results?search_query=${q}`],
+        ['گیت‌هاب', `https://github.com/search?q=${q}&type=users`],
+        ['ردیت', `https://www.reddit.com/search/?q=${q}`],
+        ['VK', `https://vk.com/search?c[q]=${q}&c[section]=people`],
+        ['پینترست', `https://www.pinterest.com/search/people/?q=${q}`],
+        ['تلگرام', `https://t.me/s/${encodeURIComponent(n.replace(/\s+/g,''))}`],
+      ];
+      $('#out', root).innerHTML = `<div class="result ok plain">
+        <div class="small mb">روی هر پلتفرم کلیک کنید:</div>
+        ${links.map(([name,u]) => `<div class="mb"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(name)} →</a></div>`).join('')}
+      </div>`;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 8: پیداکننده لو رفته GitHub
+// ============================================================
+tool({
+  id: 'github-leak',
+  cat: 'osint',
+  name: 'پیداکننده لیک GitHub',
+  desc: 'جستجوی کدهای عمومی برای کلیدها و رمزهای لو رفته',
+  icon: '🔓',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>عبارت جستجو (مثلاً "AKIA" یا "org:target user:target")</label>
+        <input id="q" placeholder="AKIA org:target"></div>
+      <button class="act" id="go">جستجو →</button>
+      <div class="infobox">API رایگان GitHub: ۱۰ درخواست در دقیقه. نتایج محدود به آنچه GitHub نمایش می‌دهد.</div>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const q = $('#q', root).value.trim();
+      if (!q) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> جستجو...</div>`;
+      try {
+        const data = await jget(`https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=20`);
+        if (!data.items || data.items.length === 0) {
+          out.innerHTML = `<div class="result warn plain">نتیجه‌ای یافت نشد.</div>`;
+          return;
+        }
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small mb">${data.total_count} نتیجه (نمایش ${data.items.length}):</div>
+          ${data.items.map(it => `<div class="mb" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+            <a href="${esc(it.html_url)}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:12px">${esc(it.repository?.full_name || '?')}/${esc(it.path)}</a>
+            <div class="small">${esc(it.name)}</div>
+          </div>`).join('')}
+        </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result warn plain">خطا: ${esc(e.message)}<br><br>
+          <a href="https://github.com/search?q=${encodeURIComponent(q)}&type=code" target="_blank">جستجوی مستقیم در گیت‌هاب →</a>
+        </div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 9: بررسی ایمیل لو رفته
+// ============================================================
+tool({
+  id: 'email-breach',
+  cat: 'osint',
+  name: 'بررسی ایمیل لو رفته',
+  desc: 'چک کردن ایمیل در پایگاه‌های داده لو رفته',
+  icon: '✉',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>ایمیل</label>
+        <input id="e" placeholder="someone@example.com"></div>
+      <button class="act" id="go">بررسی →</button>
+      <div class="infobox">
+        <span class="lbl">درباره</span>
+        از سرویس leakcheck.io برای بررسی استفاده می‌شود.
+        برای بررسی کامل: <a href="https://haveibeenpwned.com/" target="_blank">haveibeenpwned.com</a>
+      </div>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const e = $('#e', root).value.trim();
+      if (!e) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> بررسی...</div>`;
+      try {
+        const data = await jget(`https://leakcheck.io/api/public?check=${encodeURIComponent(e)}`);
+        if (data.success && data.found) {
+          out.innerHTML = `<div class="result err plain">
+            <div class="kv">
+              <div class="k">وضعیت</div><div class="v"><span class="pill bad">${data.found} نقض یافت شد</span></div>
+              <div class="k">منابع</div><div class="v">${(data.sources||[]).map(s=>esc(s.name)).join(', ')}</div>
+              <div class="k">فیلدهای لو رفته</div><div class="v">${(data.fields||[]).join(', ')}</div>
+            </div>
+          </div>`;
+        } else {
+          out.innerHTML = `<div class="result ok plain">✅ این ایمیل در نقض‌های عمومی یافت نشد.</div>`;
+        }
+      } catch (err) {
+        out.innerHTML = `<div class="result warn plain">خطا در دسترسی: ${esc(err.message)}<br><br>
+          <a href="https://haveibeenpwned.com/" target="_blank">بررسی دستی در HIBP →</a>
+        </div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 10: DNS Lookup
+// ============================================================
+tool({
+  id: 'dns-lookup',
+  cat: 'network',
+  name: 'جستجوی DNS',
+  desc: 'رکوردهای DNS هر دامنه با Google DNS',
+  icon: '🔎',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>دامنه</label><input id="d" placeholder="google.com"></div>
+        <div class="field"><label>نوع رکورد</label>
+          <select id="t">
+            <option value="A">A</option><option value="AAAA">AAAA</option>
+            <option value="MX">MX</option><option value="NS">NS</option>
+            <option value="TXT">TXT</option><option value="CNAME">CNAME</option>
+            <option value="SOA">SOA</option><option value="PTR">PTR</option>
+          </select></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">جستجو →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const d = $('#d', root).value.trim();
+      const t = $('#t', root).value;
+      if (!d) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> جستجو...</div>`;
+      try {
+        const r = await jget(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`);
+        const answers = r.Answer || [];
+        if (answers.length === 0) {
+          out.innerHTML = `<div class="result warn plain">رکورد ${esc(t)} برای ${esc(d)} یافت نشد.</div>`;
+          return;
+        }
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small mb">${answers.length} رکورد:</div>
+          <div class="mono" style="direction:ltr;text-align:left">
+            ${answers.map(a => `<div class="mb"><span style="color:var(--cyan)">${esc(a.type)}</span> ${esc(a.name)} → ${esc(a.data)} <span class="small">(TTL ${a.TTL})</span></div>`).join('')}
+          </div>
+        </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 11: اسکن پورت
+// ============================================================
+tool({
+  id: 'port-scan',
+  cat: 'network',
+  name: 'اسکن پورت',
+  desc: 'اسکن پورت‌های باز روی یک هاست (از hackertarget)',
+  icon: '🔫',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>هاست / آی‌پی</label>
+        <input id="h" placeholder="example.com یا 8.8.8.8"></div>
+      <button class="act" id="go">اسکن →</button>
+      <div class="infobox warn">
+        <span class="lbl">⚠ توجه</span>
+        اسکن پورت روی سیستم‌هایی که مالکشان نیستید در بسیاری از کشورها غیرقانونی است.
+        فقط روی دارایی‌های خودتان یا با اجازه صریح استفاده کنید.
+        API رایگان hackertarget: ۵۰ درخواست در روز.
+      </div>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const h = $('#h', root).value.trim();
+      if (!h) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> اسکن ${esc(h)}...</div>`;
+      try {
+        const r = await fetch(`https://api.hackertarget.com/nmap/?q=${encodeURIComponent(h)}`);
+        const txt = await r.text();
+        out.innerHTML = `<div class="result ok plain"><div class="mono" style="direction:ltr;text-align:left;white-space:pre-wrap">${esc(txt)}</div></div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 12: بررسی SSL
+// ============================================================
+tool({
+  id: 'ssl-check',
+  cat: 'network',
+  name: 'بررسی SSL',
+  desc: 'اطلاعات گواهی SSL یک دامنه',
+  icon: '🔐',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>دامنه</label><input id="d" placeholder="example.com"></div>
+      <button class="act" id="go">بررسی →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const d = $('#d', root).value.trim();
+      if (!d) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> بررسی...</div>`;
+      try {
+        const r = await fetch(`https://api.hackertarget.com/sslcheck/?q=${encodeURIComponent(d)}`);
+        const txt = await r.text();
+        out.innerHTML = `<div class="result ok plain"><div class="mono" style="direction:ltr;text-align:left;white-space:pre-wrap">${esc(txt)}</div></div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 13: WHOIS
+// ============================================================
+tool({
+  id: 'whois',
+  cat: 'network',
+  name: 'WHOIS',
+  desc: 'اطلاعات ثبت دامنه',
+  icon: '📋',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>دامنه یا آی‌پی</label><input id="d" placeholder="example.com"></div>
+      <button class="act" id="go">جستجو →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const d = $('#d', root).value.trim();
+      if (!d) return;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> جستجو...</div>`;
+      try {
+        const r = await fetch(`https://api.hackertarget.com/whois/?q=${encodeURIComponent(d)}`);
+        const txt = await r.text();
+        out.innerHTML = `<div class="result ok plain"><div class="mono" style="direction:ltr;text-align:left;white-space:pre-wrap">${esc(txt)}</div></div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 14: اطلاعات IP
+// ============================================================
+tool({
+  id: 'ip-info',
+  cat: 'network',
+  name: 'اطلاعات IP',
+  desc: 'موقعیت جغرافیایی، ISP، ASN و اطلاعات کامل IP',
+  icon: '📍',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>آی‌پی (خالی = آی‌پی خودتان)</label>
+          <input id="ip" placeholder="8.8.8.8"></div>
+        <button class="act" id="go">استعلام →</button>
+      </div>
+      <div id="out"></div>
+    `;
+    async function lookup(ip) {
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> استعلام...</div>`;
+      try {
+        const url = ip ? `https://ipinfo.io/${encodeURIComponent(ip)}/json` : 'https://ipinfo.io/json';
+        const d = await jget(url);
+        const [lat, lon] = (d.loc || '').split(',');
+        let html = `<div class="result ok plain"><div class="kv">`;
+        for (const k of ['ip','city','region','country','loc','org','timezone','postal','hostname']) {
+          if (d[k]) html += `<div class="k">${esc(k)}</div><div class="v">${esc(d[k])}</div>`;
+        }
+        html += `</div>`;
+        if (lat && lon) html += `<div class="mt"><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">موقعیت روی نقشه →</a></div>`;
+        html += `</div>`;
+        out.innerHTML = html;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    }
+    $('#go', root).onclick = () => lookup($('#ip', root).value.trim());
+    lookup('');
+  }
+});
+
+// ============================================================
+// TOOL 15: وضعیت Tor/VPN
+// ============================================================
+tool({
+  id: 'tor-status',
+  cat: 'privacy',
+  name: 'وضعیت Tor / VPN',
+  desc: 'آیا از Tor یا VPN استفاده می‌کنید؟',
+  icon: '🕵',
+  render(root) {
+    root.innerHTML = `
+      <button class="act" id="go">بررسی اتصال من</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> تحلیل...</div>`;
+      try {
+        const ip = await jget('https://api.ipify.org?format=json');
+        const info = await jget(`https://ipinfo.io/${ip.ip}/json`);
+        const isTor = (info.hostname || '').includes('tor-exit');
+        const org = (info.org || '').toLowerCase();
+        const isVPN = /vpn|proxy|hosting|data center|cloud|digitalocean|linode|aws|azure|ovh|hetzner/.test(org);
+        out.innerHTML = `<div class="result ${isTor||isVPN?'ok':'warn'} plain">
+          <div class="kv">
+            <div class="k">IP</div><div class="v">${esc(ip.ip)}</div>
+            <div class="k">کشور</div><div class="v">${esc(info.country || '?')}</div>
+            <div class="k">شهر</div><div class="v">${esc(info.city || '?')}</div>
+            <div class="k">ISP</div><div class="v">${esc(info.org || '?')}</div>
+            <div class="k">Tor exit</div><div class="v"><span class="pill ${isTor?'ok':'bad'}">${isTor?'بله':'خیر'}</span></div>
+            <div class="k">VPN/Hosting</div><div class="v"><span class="pill ${isVPN?'ok':'bad'}">${isVPN?'احتمالاً':'خیر'}</span></div>
+          </div>
+        </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 16: تبدیل Base64/Hex/URL
+// ============================================================
+tool({
+  id: 'encoder',
+  cat: 'util',
+  name: 'تبدیل Base64 / Hex / URL',
+  desc: 'تبدیل بین متن ساده و Base64، Hex، URL، HTML',
+  icon: '🔐',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>متن ورودی</label>
+        <textarea id="in" placeholder="متن را وارد کنید..."></textarea></div>
+      <div class="tab-row">
+        <button class="tab active" data-mode="b64e">Base64 ↑</button>
+        <button class="tab" data-mode="b64d">Base64 ↓</button>
+        <button class="tab" data-mode="hexe">Hex ↑</button>
+        <button class="tab" data-mode="hexd">Hex ↓</button>
+        <button class="tab" data-mode="urle">URL ↑</button>
+        <button class="tab" data-mode="urld">URL ↓</button>
+        <button class="tab" data-mode="htmle">HTML ↑</button>
+        <button class="tab" data-mode="htmld">HTML ↓</button>
+      </div>
+      <button class="act" id="go">تبدیل →</button>
+      <div id="out"></div>
+    `;
+    let mode = 'b64e';
+    $$('.tab', root).forEach(b => b.onclick = () => {
+      $$('.tab', root).forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); mode = b.dataset.mode;
+    });
+    $('#go', root).onclick = () => {
+      const s = $('#in', root).value;
+      const out = $('#out', root);
+      try {
+        let r;
+        if (mode === 'b64e') r = btoa(unescape(encodeURIComponent(s)));
+        else if (mode === 'b64d') r = decodeURIComponent(escape(atob(s.trim())));
+        else if (mode === 'hexe') r = [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2,'0')).join('');
+        else if (mode === 'hexd') r = new TextDecoder().decode(new Uint8Array(s.trim().match(/../g).map(h => parseInt(h,16))));
+        else if (mode === 'urle') r = encodeURIComponent(s);
+        else if (mode === 'urld') r = decodeURIComponent(s);
+        else if (mode === 'htmle') r = s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        else if (mode === 'htmld') { const t = document.createElement('textarea'); t.innerHTML = s; r = t.value; }
+        out.innerHTML = `<div class="result ok">${esc(r)}</div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 17: محاسبه هش
+// ============================================================
+tool({
+  id: 'hash-tool',
+  cat: 'util',
+  name: 'محاسبه هش',
+  desc: 'محاسبه MD5، SHA-1، SHA-256، SHA-512',
+  icon: '#',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>متن</label>
+        <textarea id="in" placeholder="متن..."></textarea></div>
+      <button class="act" id="go">محاسبه →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const s = $('#in', root).value;
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> محاسبه...</div>`;
+      const enc = new TextEncoder().encode(s);
+      const buf = enc.buffer;
+      const results = {};
+      try {
+        const algos = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
+        for (const a of algos) {
+          const h = await crypto.subtle.digest(a, buf);
+          results[a] = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,'0')).join('');
+        }
+      } catch (e) {}
+      // MD5 from CDN
+      if (window.md5) results['MD5'] = md5(s);
+      else { await loadScript('https://cdn.jsdelivr.net/npm/blueimp-md5@2.19.0/js/md5.min.js'); results['MD5'] = md5(s); }
+
+      let html = `<div class="result ok plain"><div class="kv">`;
+      for (const [k, v] of Object.entries(results)) {
+        html += `<div class="k" style="cursor:pointer" onclick="navigator.clipboard.writeText('${v}');toast('کپی شد ✓')">${esc(k)}</div>
+        <div class="v" style="direction:ltr;text-align:left;cursor:pointer" onclick="navigator.clipboard.writeText('${v}');toast('کپی شد ✓')">${esc(v)}</div>`;
+      }
+      html += `</div><div class="small mt">روی هر ردیف کلیک کنید تا کپی شود</div></div>`;
+      out.innerHTML = html;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 18: Regex Playground
+// ============================================================
+tool({
+  id: 'regex-playground',
+  cat: 'util',
+  name: 'زمین بازی Regex',
+  desc: 'تست الگوهای regex با هایلایت زنده',
+  icon: '⚙',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>الگو</label><input id="p" value="\\w+"></div>
+        <div class="field"><label>فلگ‌ها</label><input id="f" value="gi"></div>
+      </div>
+      <div class="field mt"><label>متن تست</label>
+        <textarea id="t">Hello world 123 foo bar</textarea></div>
+      <button class="act" id="go">تطبیق →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = () => {
+      const p = $('#p', root).value, f = $('#f', root).value, t = $('#t', root).value;
+      const out = $('#out', root);
+      try {
+        const re = new RegExp(p, f);
+        const matches = [...t.matchAll(re)];
+        if (matches.length === 0) {
+          out.innerHTML = `<div class="result warn plain">هیچ تطبیقی یافت نشد.</div>`;
+          return;
+        }
+        let html = `<div class="small mb">${matches.length} تطبیق:</div>`;
+        let lastIdx = 0, hl = '';
+        for (const m of matches) {
+          hl += esc(t.slice(lastIdx, m.index));
+          hl += `<mark style="background:var(--green);color:#001a0f;padding:0 2px">${esc(m[0])}</mark>`;
+          lastIdx = m.index + m[0].length;
+        }
+        hl += esc(t.slice(lastIdx));
+        html += `<div class="mb mono" style="white-space:pre-wrap">${hl}</div>`;
+        html += '<div class="small">گروه‌ها:</div>';
+        matches.forEach((m, i) => {
+          html += `<div class="mono small">#${i+1}: ${esc(m[0])}` +
+            (m.length > 1 ? ' | $' + m.slice(1).map((g,j)=>`${j+1}=${esc(g||'∅')}`).join(' $') : '') + '</div>';
+        });
+        out.innerHTML = `<div class="result ok plain">${html}</div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err plain">Regex نامعتبر: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 19: فرمت JSON
+// ============================================================
+tool({
+  id: 'json-format',
+  cat: 'util',
+  name: 'فرمت‌کننده JSON',
+  desc: 'زیباسازی، فشرده‌سازی و اعتبارسنجی JSON',
+  icon: '📊',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>JSON</label>
+        <textarea id="j" style="min-height:200px">{"hello":"world","n":42}</textarea></div>
+      <div class="tab-row">
+        <button class="tab active" data-mode="pretty">زیبا</button>
+        <button class="tab" data-mode="min">فشرده</button>
+        <button class="tab" data-mode="sort">مرتب‌سازی کلیدها</button>
+      </div>
+      <button class="act" id="go">فرمت →</button>
+      <div id="out"></div>
+    `;
+    let mode = 'pretty';
+    $$('.tab', root).forEach(b => b.onclick = () => {
+      $$('.tab', root).forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); mode = b.dataset.mode;
+    });
+    $('#go', root).onclick = () => {
+      const s = $('#j', root).value;
+      const out = $('#out', root);
+      try {
+        let obj = JSON.parse(s);
+        const sortKeys = o => {
+          if (Array.isArray(o)) return o.map(sortKeys);
+          if (o && typeof o === 'object') return Object.keys(o).sort().reduce((a,k)=>{a[k]=sortKeys(o[k]);return a;},{});
+          return o;
+        };
+        if (mode === 'sort') obj = sortKeys(obj);
+        const r = mode === 'min' ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+        out.innerHTML = `<div class="result ok">${esc(r)}</div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err plain">JSON نامعتبر: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 20: مقایسه متن
+// ============================================================
+tool({
+  id: 'diff-tool',
+  cat: 'util',
+  name: 'مقایسه متن (Diff)',
+  desc: 'مقایسه خط‌به‌خط دو متن با هایلایت',
+  icon: '📝',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>متن اصلی</label><textarea id="a"></textarea></div>
+        <div class="field"><label>متن تغییریافته</label><textarea id="b"></textarea></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">مقایسه →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      await loadScript('https://cdn.jsdelivr.net/npm/diff@5.1.0/dist/diff.min.js');
+      const a = $('#a', root).value, b = $('#b', root).value;
+      const diff = Diff.diffLines(a, b);
+      let html = '';
+      for (const part of diff) {
+        const cls = part.added ? 'diff-add' : part.removed ? 'diff-del' : 'diff-eq';
+        const sign = part.added ? '+ ' : part.removed ? '- ' : '  ';
+        html += `<span class="${cls}">${sign}${esc(part.value.replace(/\n$/,''))}</span>`;
+      }
+      $('#out', root).innerHTML = `<div class="result ok plain">${html || '(یکسان)'}</div>`;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 21: سازنده Cron
+// ============================================================
+tool({
+  id: 'cron-builder',
+  cat: 'util',
+  name: 'سازنده Cron',
+  desc: 'ساخت کرون Expression به صورت بصری',
+  icon: '⏰',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>دقیقه</label><input id="m" value="*"></div>
+        <div class="field"><label>ساعت</label><input id="h" value="*"></div>
+        <div class="field"><label>روز</label><input id="d" value="*"></div>
+        <div class="field"><label>ماه</label><input id="mo" value="*"></div>
+        <div class="field"><label>روز هفته</label><input id="w" value="*"></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">ساخت →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = () => {
+      const p = ['m','h','d','mo','w'].map(id => $('#'+id, root).value.trim() || '*');
+      const expr = p.join(' ');
+      const desc = `${p[0]==='*'?'هر دقیقه':'دقیقه '+p[0]} ${p[1]==='*'?'هر ساعت':'ساعت '+p[1]} ${p[2]==='*'?'هر روز':'روز '+p[2]}`;
+      $('#out', root).innerHTML = `<div class="result ok plain"><div class="kv">
+        <div class="k">عبارت</div><div class="v" style="color:var(--green)">${esc(expr)}</div>
+        <div class="k">توضیح</div><div class="v">${esc(desc)}</div>
+        <div class="k">crontab</div><div class="v">${esc(expr)} /path/to/command</div>
+      </div></div>`;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 22: قدرت رمز
+// ============================================================
+tool({
+  id: 'password-strength',
+  cat: 'util',
+  name: 'آزمایشگاه قدرت رمز',
+  desc: 'سنجش قدرت رمز بر اساس آنتروپی و زمان کرک',
+  icon: '🔑',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>رمز عبور (در مرورگر شما می‌ماند)</label>
+        <input id="p" type="text" placeholder="hunter2"></div>
+      <div class="strength-bar"><div class="strength-fill" id="bar"></div></div>
+      <div id="out"></div>
+    `;
+    const p = $('#p', root), bar = $('#bar', root), out = $('#out', root);
+    p.oninput = () => {
+      const s = p.value;
+      if (!s) { bar.style.width='0'; out.innerHTML=''; return; }
+      let pool = 0;
+      if (/[a-z]/.test(s)) pool += 26;
+      if (/[A-Z]/.test(s)) pool += 26;
+      if (/[0-9]/.test(s)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(s)) pool += 33;
+      const entropy = s.length * Math.log2(pool || 1);
+      const combos = Math.pow(2, entropy);
+      const secs = combos / 1e10;
+      let label, color, pct;
+      if (entropy < 28) { label='بی‌ارزش'; color='#ff3366'; pct=15; }
+      else if (entropy < 36) { label='ضعیف'; color='#ff8844'; pct=30; }
+      else if (entropy < 60) { label='متوسط'; color='#ffcc00'; pct=55; }
+      else if (entropy < 80) { label='قوی'; color='#88ff44'; pct=75; }
+      else { label='فوق‌العاده'; color='#00ff9d'; pct=95; }
+      bar.style.width = pct + '%';
+      bar.style.background = color;
+      const fmt = s => {
+        if (s < 60) return s.toFixed(1) + ' ثانیه';
+        if (s < 3600) return (s/60).toFixed(1) + ' دقیقه';
+        if (s < 86400) return (s/3600).toFixed(1) + ' ساعت';
+        if (s < 31536000) return (s/86400).toFixed(1) + ' روز';
+        if (s < 3.15e9) return (s/31536000).toFixed(1) + ' سال';
+        return (s/3.15e9).toExponential(1) + ' قرن';
+      };
+      out.innerHTML = `<div class="result ok plain"><div class="kv">
+        <div class="k">طول</div><div class="v">${s.length}</div>
+        <div class="k">مجموعه کاراکتر</div><div class="v">${pool} کاراکتر</div>
+        <div class="k">آنتروپی</div><div class="v">${entropy.toFixed(1)} بیت</div>
+        <div class="k">وضعیت</div><div class="v" style="color:${color};font-weight:bold">${label}</div>
+        <div class="k">زمان کرک</div><div class="v">${fmt(secs)} (۱۰ میلیارد حدس در ثانیه)</div>
+      </div></div>`;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 23: تولید UUID
+// ============================================================
+tool({
+  id: 'uuid-gen',
+  cat: 'util',
+  name: 'تولید UUID / توکن',
+  desc: 'تولید UUID v4 و توکن‌های تصادفی امن',
+  icon: '🆔',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>تعداد</label><input id="n" type="number" value="5" min="1" max="50"></div>
+        <div class="field"><label>نوع</label>
+          <select id="t">
+            <option value="uuid">UUID v4</option>
+            <option value="hex32">Hex 32 کاراکتر</option>
+            <option value="hex64">Hex 64 کاراکتر</option>
+            <option value="b64">Base64 32 بایت</option>
+          </select></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">تولید →</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = () => {
+      const n = Math.min(50, Math.max(1, +$('#n', root).value || 5));
+      const type = $('#t', root).value;
+      const rows = [];
+      for (let i = 0; i < n; i++) {
+        let v;
+        if (type === 'uuid') v = crypto.randomUUID();
+        else if (type === 'hex32') v = [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+        else if (type === 'hex64') v = [...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
+        else if (type === 'b64') v = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+        rows.push(`<div class="mb" style="cursor:pointer;direction:ltr;text-align:left;font-family:var(--mono);font-size:12px" onclick="navigator.clipboard.writeText('${v}');toast('کپی شد ✓')">${esc(v)}</div>`);
+      }
+      $('#out', root).innerHTML = `<div class="result ok plain">
+        <div class="small mb">روی هر خط کلیک کنید تا کپی شود:</div>
+        ${rows.join('')}
+      </div>`;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 24: ویرایشگر Markdown
+// ============================================================
+tool({
+  id: 'markdown-editor',
+  cat: 'util',
+  name: 'ویرایشگر Markdown',
+  desc: 'نوشتن Markdown با پیش‌نمایش زنده',
+  icon: '✏',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>Markdown</label>
+          <textarea id="md" style="min-height:280px"># سلام\n\n**بولد** و *ایتالیک*.\n\n- آیتم لیست\n- آیتم دیگر\n\n\`\`\`js\nconsole.log("hi")\n\`\`\`</textarea></div>
+        <div class="field"><label>پیش‌نمایش</label>
+          <div id="prev" class="result ok plain" style="min-height:280px"></div></div>
+      </div>
+      <button class="act" id="copy" style="margin-top:12px">کپی HTML</button>
+    `;
+    const md = $('#md', root), prev = $('#prev', root);
+    let markedLoaded = false;
+    async function render() {
+      if (!markedLoaded) {
+        await loadScript('https://cdn.jsdelivr.net/npm/marked@11.0.0/marked.min.js');
+        markedLoaded = true;
+      }
+      prev.innerHTML = marked.parse(md.value);
+    }
+    md.oninput = render;
+    render();
+    $('#copy', root).onclick = () => { navigator.clipboard.writeText(prev.innerHTML); toast('HTML کپی شد ✓'); };
+  }
+});
+
+// ============================================================
+// TOOL 25: داده جعلی
+// ============================================================
+tool({
+  id: 'fake-data',
+  cat: 'util',
+  name: 'تولید داده جعلی',
+  desc: 'تولید هویت‌های واقع‌گرایانه برای تست',
+  icon: '🎭',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>تعداد</label><input id="n" type="number" value="5" min="1" max="50"></div>
+        <div class="field"><label>منطقه</label>
+          <select id="loc">
+            <option value="en">انگلیسی (US)</option>
+            <option value="fa">فارسی</option>
+            <option value="de">آلمانی</option>
+            <option value="fr">فرانسوی</option>
+          </select></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">تولید →</button>
+      <div id="out"></div>
+    `;
+    const D = {
+      en: { first:['John','Jane','Alex','Sam','Chris','Taylor','Jordan','Morgan'],
+        last:['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis'],
+        city:['Austin','Denver','Seattle','Boston'], phone:'+1 555' },
+      fa: { first:['علی','مریم','حسین','فاطمه','رضا','سارا','محمد','نرگس'],
+        last:['احمدی','محمدی','رضایی','حسینی','کریمی','موسوی','جعفری'],
+        city:['تهران','شیراز','اصفهان','تبریز'], phone:'+98 9' },
+      de: { first:['Hans','Anna','Peter','Julia','Felix','Lena','Max','Sophie'],
+        last:['Müller','Schmidt','Schneider','Fischer','Weber','Meyer'],
+        city:['Berlin','München','Hamburg','Köln'], phone:'+49 15' },
+      fr: { first:['Jean','Marie','Pierre','Sophie','Louis','Camille','Paul'],
+        last:['Martin','Bernard','Thomas','Petit','Robert','Richard'],
+        city:['Paris','Lyon','Marseille','Toulouse'], phone:'+33 6' },
+    };
+    $('#go', root).onclick = () => {
+      const n = Math.min(50, Math.max(1, +$('#n', root).value || 5));
+      const d = D[$('#loc', root).value];
+      const pick = a => a[Math.floor(Math.random()*a.length)];
+      let html = `<div class="result ok plain">`;
+      for (let i = 0; i < n; i++) {
+        const fn = pick(d.first), ln = pick(d.last), city = pick(d.city);
+        const year = 1970 + Math.floor(Math.random()*45);
+        const email = `${Math.random().toString(36).slice(2,10)}@example.com`;
+        const phone = d.phone + Math.floor(100000000 + Math.random()*899999999);
+        html += `<div class="mb" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+          <div><b>${esc(fn)} ${esc(ln)}</b></div>
+          <div class="small mono" style="direction:ltr;text-align:left">${esc(email)}</div>
+          <div class="small mono" style="direction:ltr;text-align:left">${esc(phone)}</div>
+          <div class="small">شهر: ${esc(city)} · تولد: ${year}</div>
+        </div>`;
+      }
+      html += `</div>`;
+      $('#out', root).innerHTML = html;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 26: Cheat Sheets
+// ============================================================
+tool({
+  id: 'cheat-sheets',
+  cat: 'util',
+  name: 'مرجع Cheat Sheet',
+  desc: 'کارت‌های مرجع برای دستورات رایج',
+  icon: '📚',
+  render(root) {
+    const sheets = {
+      'Linux': [
+        ['find -name "*.txt"', 'پیدا کردن فایل با نام'],
+        ['grep -r "text" .', 'جستجوی بازگشتی'],
+        ['chmod +x file', 'اجرایی کردن'],
+        ['tar -xzf a.tar.gz', 'باز کردن آرشیو'],
+        ['netstat -tulpn', 'پورت‌های باز'],
+        ['ps aux | grep x', 'پیدا کردن پروسه'],
+        ['journalctl -u svc -f', 'لاگ سرویس'],
+      ],
+      'Git': [
+        ['git reset --hard HEAD~1', 'لغو آخرین کامیت'],
+        ['git stash pop', 'بازیابی stash'],
+        ['git rebase -i HEAD~5', 'ریبیس تعاملی'],
+        ['git log -p file', 'تاریخچه با دیف'],
+        ['git checkout -b feat/x', 'شاخه جدید'],
+        ['git push --force-with-lease', 'پوش امن'],
+      ],
+      'Regex': [
+        ['\\d+', 'یک یا چند رقم'],
+        ['^start', 'شروع رشته'],
+        ['end$', 'پایان رشته'],
+        ['(?:...)', 'گروه غیرگرفتی'],
+        ['(?=...)', 'لوک‌اِهد مثبت'],
+        ['(?<=...)', 'لوک‌بِهیند مثبت'],
+        ['[^a-z]', 'غیر حرف کوچک'],
+      ],
+      'SQL': [
+        ['SELECT * FROM t LIMIT 10', '۱۰ ردیف اول'],
+        ['INSERT INTO t VALUES (...)', 'درج'],
+        ['UPDATE t SET a=1 WHERE id=5', 'به‌روزرسانی'],
+        ['CREATE INDEX idx ON t(a)', 'ایندکس'],
+        ['EXPLAIN ANALYZE ...', 'پلن کوئری'],
+      ],
+      'Python': [
+        ['[x for x in xs if x>0]', 'لیست کامپرهنشن'],
+        ['{k:v for k,v in pairs}', 'دیکت کامپرهنشن'],
+        ['with open(f) as fh:', 'context manager'],
+        ['f"{name!r}"', 'اف‌استرینگ با repr'],
+        ['@decorator\ndef f():...', 'دکوراتور'],
+      ],
+      'JavaScript': [
+        ['const {a,b} = obj', 'دیکانستراکت'],
+        ['[...arr]', 'اسپرد آرایه'],
+        ['arr.map(x=>x*2)', 'map'],
+        ['arr.filter(Boolean)', 'فیلتر truthy'],
+        ['await fetch(url)', 'fetch async'],
+        ['Array.from({length:10},(_,i)=>i)', 'محدوده ۰-۹'],
+      ],
+      'Docker': [
+        ['docker ps -a', 'همه کانتینرها'],
+        ['docker logs -f name', 'لاگ‌ها'],
+        ['docker exec -it name sh', 'شل'],
+        ['docker system prune -a', 'پاک‌سازی'],
+        ['docker build -t tag .', 'ساخت ایمیج'],
+      ],
+      'Nmap': [
+        ['-sS', 'اسکن SYN'],
+        ['-sV', 'نسخه‌یابی'],
+        ['-p-', 'همه پورت‌ها'],
+        ['-A', 'تهاجمی'],
+        ['--script=vuln', 'اسکن آسیب‌پذیری'],
+        ['-Pn', 'بدون پینگ'],
+      ],
+      'Vim': [
+        [':wq', 'ذخیره و خروج'],
+        ['/pattern', 'جستجو'],
+        ['dd', 'حذف خط'],
+        ['yy', 'کپی خط'],
+        ['p', 'چسباندن'],
+        [':%s/a/b/g', 'جایگزینی همه'],
+      ],
+    };
+    let html = '<div class="tab-row" id="tabs">';
+    Object.keys(sheets).forEach((k,i) => html += `<button class="tab${i===0?' active':''}" data-k="${esc(k)}">${esc(k)}</button>`);
+    html += '</div><div id="grid" class="cheat-grid"></div>';
+    root.innerHTML = html;
+    const grid = $('#grid', root);
+    function show(k) {
+      grid.innerHTML = sheets[k].map(([cmd, desc]) =>
+        `<div class="cheat-card"><h3>${esc(desc)}</h3><code style="direction:ltr;text-align:left">${esc(cmd)}</code></div>`
+      ).join('');
+    }
+    $$('.tab', root).forEach(b => b.onclick = () => {
+      $$('.tab', root).forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); show(b.dataset.k);
+    });
+    show(Object.keys(sheets)[0]);
+  }
+});
+
+// ============================================================
+// TOOL 27: ایمیل موقت
+// ============================================================
+tool({
+  id: 'temp-mail',
+  cat: 'privacy',
+  name: 'ایمیل موقت',
+  desc: 'دریافت ایمیل موقت با API mail.tm',
+  icon: '📮',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <button class="act" id="new">ایمیل جدید</button>
+        <button class="act alt" id="refresh" disabled>بروزرسانی</button>
+      </div>
+      <div id="addr"></div>
+      <div id="inbox"></div>
+    `;
+    let token = null, addr = null;
+    async function create() {
+      const out = $('#addr', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> ساخت ایمیل موقت...</div>`;
+      try {
+        const dom = await jget('https://api.mail.tm/domains');
+        const domain = dom['hydra:member'][0].domain;
+        const name = Math.random().toString(36).slice(2, 14);
+        addr = `${name}@${domain}`;
+        const pw = 'TempPass!' + Math.random().toString(36).slice(2, 12);
+        await fetch('https://api.mail.tm/accounts', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ address: addr, password: pw })
+        });
+        const tok = await (await fetch('https://api.mail.tm/token', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ address: addr, password: pw })
+        })).json();
+        token = tok.token;
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small">آدرس ایمیل موقت شما:</div>
+          <div class="mono" style="color:var(--green);font-size:15px;margin-top:8px;direction:ltr;text-align:left;cursor:pointer" onclick="navigator.clipboard.writeText('${esc(addr)}');toast('کپی شد ✓')">${esc(addr)}</div>
+          <div class="small mt">کلیک کنید تا کپی شود. برای دریافت ایمیل، دکمه بروزرسانی را بزنید.</div>
+        </div>`;
+        $('#refresh', root).disabled = false;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    }
+    $('#new', root).onclick = create;
+    $('#refresh', root).onclick = async () => {
+      const box = $('#inbox', root);
+      box.innerHTML = `<div class="result"><span class="loader"></span> بررسی...</div>`;
+      try {
+        const r = await fetch('https://api.mail.tm/messages', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const d = await r.json();
+        if (!d['hydra:member'] || d['hydra:member'].length === 0) {
+          box.innerHTML = `<div class="result warn plain">هیچ ایمیلی دریافت نشده.</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="result ok plain">` + d['hydra:member'].map(m =>
+          `<div class="mb" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+            <b>${esc(m.from?.address || '?')}</b> — ${esc(m.subject)}<br>
+            <span class="small">${esc(m.intro || '')}</span>
+          </div>`
+        ).join('') + `</div>`;
+      } catch (e) {
+        box.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+    create();
+  }
+});
+
+// ============================================================
+// TOOL 28: یادداشت امن
+// ============================================================
+tool({
+  id: 'secure-notes',
+  cat: 'privacy',
+  name: 'یادداشت امن',
+  desc: 'رمزنگاری AES-GCM یادداشت با پسورد شما',
+  icon: '🔒',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>پسورد (برای رمزنگاری و رمزگشایی)</label>
+        <input id="pw" type="password" placeholder="پسورد قوی"></div>
+      <div class="field"><label>یادداشت</label>
+        <textarea id="note" placeholder="چیزی محرمانه بنویسید..."></textarea></div>
+      <div class="row">
+        <button class="act" id="enc">رمزنگاری</button>
+        <button class="act alt" id="dec">رمزگشایی</button>
+      </div>
+      <div id="out"></div>
+    `;
+    async function getKey(pw, salt) {
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
+        km, { name: 'AES-GCM', length: 256 }, false, ['encrypt','decrypt']
+      );
+    }
+    $('#enc', root).onclick = async () => {
+      const out = $('#out', root);
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await getKey($('#pw', root).value, salt);
+        const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode($('#note', root).value));
+        const b64 = (a) => btoa(String.fromCharCode(...new Uint8Array(a)));
+        const payload = b64(salt) + '.' + b64(iv) + '.' + b64(ct);
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small">محتوای رمزنگاری‌شده (کپی و ذخیره کنید):</div>
+          <div class="mono" style="direction:ltr;text-align:left;word-break:break-all;margin-top:8px;cursor:pointer" onclick="navigator.clipboard.writeText('${esc(payload)}');toast('کپی شد ✓')">${esc(payload)}</div>
+        </div>`;
+        $('#note', root).value = payload;
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    };
+    $('#dec', root).onclick = async () => {
+      const out = $('#out', root);
+      try {
+        const [s, i, c] = $('#note', root).value.trim().split('.');
+        if (!s || !i || !c) throw new Error('محتوای رمزنگاری‌شده را در فیلد یادداشت قرار دهید');
+        const dec = (x) => Uint8Array.from(atob(x), ch => ch.charCodeAt(0));
+        const key = await getKey($('#pw', root).value, dec(s));
+        const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:dec(i)}, key, dec(c));
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small">متن اصلی:</div>
+          <div style="margin-top:8px">${esc(new TextDecoder().decode(pt))}</div>
+        </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="result err plain">رمزگشایی ناموفق: ${esc(e.message)}</div>`;
+      }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 29: اشتراک فایل
+// ============================================================
+tool({
+  id: 'file-share',
+  cat: 'privacy',
+  name: 'اشتراک فایل یک‌بارمصرف',
+  desc: 'آپلود فایل و دریافت لینک که بعد از یک دانلود منقضی می‌شود',
+  icon: '📤',
+  render(root) {
+    root.innerHTML = `
+      <div class="drop" id="drop">فایل را اینجا رها کنید</div>
+      <input type="file" id="file" style="display:none">
+      <div id="out"></div>
+    `;
+    const drop = $('#drop', root), file = $('#file', root), out = $('#out', root);
+    drop.onclick = () => file.click();
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('drag'); };
+    drop.ondragleave = () => drop.classList.remove('drag');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) up(e.dataTransfer.files[0]); };
+    file.onchange = () => file.files[0] && up(file.files[0]);
+    async function up(f) {
+      out.innerHTML = `<div class="result"><span class="loader"></span> آپلود ${esc(f.name)}...</div>`;
+      try {
+        const fd = new FormData();
+        fd.append('file', f);
+        const r = await fetch('https://file.io/?expires=1d', { method: 'POST', body: fd });
+        const d = await r.json();
+        if (d.success) {
+          out.innerHTML = `<div class="result ok plain">
+            <div class="small">لینک (بعد از یک دانلود خودتخریب می‌شود):</div>
+            <div class="mono" style="direction:ltr;text-align:left;word-break:break-all;margin-top:8px">
+              <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link)}</a>
+            </div>
+            <div class="small mt">انقضا: ${esc(d.expires || '۱ روز')}</div>
+          </div>`;
+        } else throw new Error(d.message || 'خطا در آپلود');
+      } catch (e) {
+        out.innerHTML = `<div class="result err">خطا: ${esc(e.message)}</div>`;
+      }
+    }
+  }
+});
+
+// ============================================================
+// TOOL 30: چت رمزنگاری‌شده
+// ============================================================
+tool({
+  id: 'encrypted-chat',
+  cat: 'privacy',
+  name: 'چت رمزنگاری‌شده',
+  desc: 'رمزنگاری و رمزگشایی پیام با AES-GCM',
+  icon: '💬',
+  render(root) {
+    root.innerHTML = `
+      <div class="field"><label>رمز مشترک (هر دو طرف باید یکسان باشند)</label>
+        <input id="pw" value="dotbhai-secret"></div>
+      <div class="field"><label>پیام شما</label>
+        <textarea id="msg" placeholder="پیام..."></textarea></div>
+      <button class="act" id="enc">رمزنگاری →</button>
+      <div id="out1"></div>
+      <div class="field mt"><label>محتوای رمزنگاری‌شده را اینجا بگذارید</label>
+        <textarea id="ct" placeholder="ciphertext..."></textarea></div>
+      <button class="act alt" id="dec">رمزگشایی →</button>
+      <div id="out2"></div>
+    `;
+    async function kdf(pw) {
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        {name:'PBKDF2', salt:new TextEncoder().encode('salt-'+pw), iterations:100000, hash:'SHA-256'},
+        km, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']
+      );
+    }
+    $('#enc', root).onclick = async () => {
+      const out = $('#out1', root);
+      try {
+        const key = await kdf($('#pw', root).value);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode($('#msg', root).value));
+        const b64 = (a) => btoa(String.fromCharCode(...new Uint8Array(a)));
+        const payload = b64(iv) + '.' + b64(ct);
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small">محتوای رمزنگاری‌شده:</div>
+          <div class="mono" style="direction:ltr;text-align:left;word-break:break-all;margin-top:8px;cursor:pointer" onclick="navigator.clipboard.writeText('${esc(payload)}');toast('کپی شد ✓')">${esc(payload)}</div>
+        </div>`;
+        $('#ct', root).value = payload;
+      } catch (e) { out.innerHTML = `<div class="result err">${esc(e.message)}</div>`; }
+    };
+    $('#dec', root).onclick = async () => {
+      const out = $('#out2', root);
+      try {
+        const key = await kdf($('#pw', root).value);
+        const [i, c] = $('#ct', root).value.trim().split('.');
+        const dec = (x) => Uint8Array.from(atob(x), ch => ch.charCodeAt(0));
+        const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:dec(i)}, key, dec(c));
+        out.innerHTML = `<div class="result ok plain">
+          <div class="small">متن اصلی:</div>
+          <div style="margin-top:8px">${esc(new TextDecoder().decode(pt))}</div>
+        </div>`;
+      } catch (e) { out.innerHTML = `<div class="result err plain">رمزگشایی ناموفق: ${esc(e.message)}</div>`; }
+    };
+  }
+});
+
+// ============================================================
+// TOOL 31: حذف متادیتا
+// ============================================================
+tool({
+  id: 'metadata-strip',
+  cat: 'privacy',
+  name: 'حذف متادیتا',
+  desc: 'پاک کردن EXIF/GPS/دوربین از عکس',
+  icon: '🧹',
+  render(root) {
+    root.innerHTML = `
+      <div class="drop" id="drop">عکس را رها کنید</div>
+      <input type="file" id="file" accept="image/*" style="display:none">
+      <div id="out"></div>
+    `;
+    const drop = $('#drop', root), file = $('#file', root), out = $('#out', root);
+    drop.onclick = () => file.click();
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('drag'); };
+    drop.ondragleave = () => drop.classList.remove('drag');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) strip(e.dataTransfer.files[0]); };
+    file.onchange = () => file.files[0] && strip(file.files[0]);
+    function strip(f) {
+      out.innerHTML = `<div class="result"><span class="loader"></span> بازنویسی...</div>`;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        c.getContext('2d').drawImage(img, 0, 0);
+        c.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          out.innerHTML = `<div class="result ok plain">
+            <div class="small">عکس پاک‌شده (${img.width}×${img.height} — ${(blob.size/1024).toFixed(1)} KB):</div>
+            <div class="mt"><a href="${url}" download="clean.png">↓ دانلود عکس تمیز</a></div>
+            <div class="mt"><img src="${url}" style="max-width:100%;max-height:300px;border:1px solid var(--border);border-radius:4px"></div>
+          </div>`;
+        }, 'image/png');
+      };
+      img.src = URL.createObjectURL(f);
+    }
+  }
+});
+
+// ============================================================
+// TOOL 32: هویت جعلی
+// ============================================================
+tool({
+  id: 'fake-identity',
+  cat: 'privacy',
+  name: 'تولید هویت جعلی',
+  desc: 'پرسونای کامل خیالی برای تست و حریم خصوصی',
+  icon: '🎭',
+  render(root) {
+    root.innerHTML = `
+      <div class="row">
+        <div class="field"><label>تعداد</label><input id="n" type="number" value="3" min="1" max="20"></div>
+        <div class="field"><label>منطقه</label>
+          <select id="r">
+            <option value="us">آمریکا</option>
+            <option value="ir">ایران</option>
+            <option value="eu">اروپا</option>
+          </select></div>
+      </div>
+      <button class="act" id="go" style="margin-top:12px">تولید →</button>
+      <div id="out"></div>
+    `;
+    const D = {
+      us: { first:['James','Mary','Robert','Patricia','John','Jennifer'], last:['Smith','Johnson','Williams','Brown','Jones'],
+        city:['Austin','Denver','Seattle','Boston'], phone:'+1' },
+      ir: { first:['علی','مریم','حسین','فاطمه','رضا','سارا'], last:['احمدی','محمدی','رضایی','حسینی','کریمی'],
+        city:['تهران','شیراز','اصفهان','تبریز'], phone:'+98 9' },
+      eu: { first:['Lukas','Anna','Pierre','Sophie','Hans','Maria'], last:['Müller','Bernard','Rossi','García'],
+        city:['Berlin','Paris','Rome','Madrid'], phone:'+49' },
+    };
+    $('#go', root).onclick = () => {
+      const n = Math.min(20, Math.max(1, +$('#n', root).value || 3));
+      const d = D[$('#r', root).value];
+      const pick = a => a[Math.floor(Math.random()*a.length)];
+      let html = `<div class="result ok plain">`;
+      for (let i = 0; i < n; i++) {
+        const fn = pick(d.first), ln = pick(d.last), city = pick(d.city);
+        const year = 1970 + Math.floor(Math.random()*40);
+        const email = `${Math.random().toString(36).slice(2,10)}@example.com`;
+        const phone = d.phone + ' ' + Math.floor(100000000 + Math.random()*899999999);
+        const street = Math.floor(10 + Math.random()*990) + ' Main St';
+        const zip = Math.floor(10000 + Math.random()*89999);
+        html += `<div class="mb" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+          <div><b>${esc(fn)} ${esc(ln)}</b></div>
+          <div class="small mono" style="direction:ltr;text-align:left">${esc(email)}</div>
+          <div class="small mono" style="direction:ltr;text-align:left">${esc(phone)}</div>
+          <div class="small">${street}, ${esc(city)} ${zip}</div>
+          <div class="small">تولد: ${year}</div>
+        </div>`;
+      }
+      html += `</div>`;
+      $('#out', root).innerHTML = html;
+    };
+  }
+});
+
+// ============================================================
+// TOOL 33: تست نشت DNS
+// ============================================================
+tool({
+  id: 'dns-leak',
+  cat: 'privacy',
+  name: 'تست نشت DNS',
+  desc: 'بررسی رزولورهای DNS مورد استفاده مرورگر',
+  icon: '🌍',
+  render(root) {
+    root.innerHTML = `
+      <button class="act" id="go">اجرای تست</button>
+      <div id="out"></div>
+    `;
+    $('#go', root).onclick = async () => {
+      const out = $('#out', root);
+      out.innerHTML = `<div class="result"><span class="loader"></span> بررسی ۵ دامنه تصادفی...</div>`;
+      const domains = Array.from({length:5}, () =>
+        Math.random().toString(36).slice(2,10) + '.' + Math.random().toString(36).slice(2,6));
+      let html = `<div class="result ok plain"><div class="mono" style="direction:ltr;text-align:left">`;
+      for (const d of domains) {
+        try {
+          const t0 = performance.now();
+          const r = await jget(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=A`);
+          const ms = (performance.now() - t0).toFixed(0);
+          html += `<div class="mb small">${esc(d)} → ${r.Status === 0 ? 'RESOLVED' : 'NXDOMAIN'} (${ms}ms)</div>`;
+        } catch (e) {
+          html += `<div class="mb small">${esc(d)} → خطا</div>`;
+        }
+      }
+      html += `</div>
+        <div class="infobox mt">
+          <span class="lbl">نکته</span>
+          این ابزار از Google DNS استفاده می‌کند. برای تست DNS سیستم خودتان:
+          <a href="https://dnsleaktest.com/" target="_blank">dnsleaktest.com</a>
+        </div>
+      </div>`;
+      out.innerHTML = html;
+    };
+  }
+});
+
+// ============================================================
+// ROUTER + RENDER
+// ============================================================
+function renderHome() {
+  const app = $('#app');
+  document.getElementById('stat-tools').textContent = Object.keys(TOOLS).length;
+  let html = `
+    <div class="home-head">
+      <div class="home-title">[K] پایگاه ابزار</div>
+      <div class="home-sub">// جعبه‌ابزار هکری برای کشف، تحلیل و حریم خصوصی //</div>
+      <div class="home-stats">
+        <div><div class="stat-num">${Object.keys(TOOLS).length}</div>ابزار</div>
+        <div><div class="stat-num">${Object.keys(CATS).length}</div>دسته</div>
+        <div><div class="stat-num">۱۰۰٪</div>کلاینت‌ساید</div>
+      </div>
+    </div>
+  `;
+  for (const [catId, cat] of Object.entries(CATS)) {
+    const tools = Object.values(TOOLS).filter(t => t.cat === catId);
+    if (tools.length === 0) continue;
+    html += `<div class="cat-block">
+      <div class="cat-head">
+        <span>${cat.icon} ${esc(cat.name)}</span>
+        <span class="cat-count">${tools.length}</span>
+      </div>
+      <div class="tools-grid">`;
+    for (const t of tools) {
+      html += `<a class="tool-card" href="#/tool/${esc(t.id)}">
+        <span class="tool-arrow">→</span>
+        <span class="tool-icon">${esc(t.icon)}</span>
+        <div class="tool-name">${esc(t.name)}</div>
+        <div class="tool-desc">${esc(t.desc)}</div>
+      </a>`;
+    }
+    html += `</div></div>`;
+  }
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function renderTool(id) {
+  const t = TOOLS[id];
+  const app = $('#app');
+  if (!t) { renderHome(); return; }
+  app.innerHTML = `
+    <div class="tool-page">
+      <a href="#/" class="tool-back">→ بازگشت</a>
+      <div class="tool-head">
+        <div class="tool-head-icon">${esc(t.icon)}</div>
+        <div class="tool-head-info">
+          <h1>${esc(t.name)}</h1>
+          <p>${esc(t.desc)}</p>
+        </div>
+      </div>
+      <div class="tool-body" id="tb"></div>
+    </div>
+  `;
+  t.render(document.getElementById('tb'));
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const hash = location.hash.slice(1) || '/';
+  if (hash.startsWith('/tool/')) {
+    renderTool(hash.slice(6));
+  } else {
+    renderHome();
+  }
+}
+
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
